@@ -1,0 +1,291 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+body, html {
+    min-height: 100%;
+    background-color: #6d253d;
+    font-family: 'Playfair Display', serif;
+    color: #ffffff;
+    overflow-x: hidden;
+    animation: entrarPagina 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes entrarPagina {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+.bg-image {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #6d253d 0%, rgba(109, 37, 61, 0.65) 28%, rgba(75, 20, 38, 0.85) 100%);
+    z-index: 2;
+}
+
+
+.top-banner {
+    position: relative;
+    z-index: 3;
+    background-color: #6d253d;
+    padding: 25px 55px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.top-nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    color: #f4b6c6;
+    transition: opacity 0.3s ease;
+}
+
+.nav-btn:hover {
+    opacity: 0.7;
+}
+
+.header-content {
+    text-align: center;
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.6rem;
+    font-weight: 400;
+    color: #f4b6c6;
+    letter-spacing: 1px;
+}
+
+.title-divider {
+    width: 65px;
+    height: 1px;
+    background-color: rgba(244, 182, 198, 0.55);
+    margin: 20px auto 0;
+}
+
+
+.content-stack {
+    position: relative;
+    z-index: 3;
+    width: 92%;
+    max-width: 860px;
+    margin: 35px auto 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.glass-card {
+    width: 100%;
+    background: rgba(65, 18, 34, 0.42);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(244, 182, 198, 0.28);
+    border-radius: 14px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+}
+
+.info-box {
+    padding: 36px 44px;
+    margin-bottom: 50px;
+}
+
+.intro-text {
+    font-size: 1.35rem;
+    line-height: 1.55;
+    text-align: center;
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(244, 182, 198, 0.25);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.step-item {
+    background: rgba(35, 10, 18, 0.35);
+    border: 1px solid rgba(244, 182, 198, 0.18);
+    border-radius: 10px;
+    padding: 18px 16px;
+}
+
+.step-item span {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: #f4b6c6;
+    margin-bottom: 8px;
+}
+
+.step-item p {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Subtítulo do Piano */
+.sub-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.sub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.3rem;
+    font-weight: 400;
+    color: #f4b6c6;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.sub-hint {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Piano Interativo */
+.piano-box {
+    max-width: 660px;
+    padding: 28px 30px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.note-display {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #f4b6c6;
+    background: rgba(35, 10, 18, 0.55);
+    border: 1px solid rgba(244, 182, 198, 0.25);
+    padding: 8px 24px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+}
+
+.piano-keys {
+    position: relative;
+    display: flex;
+    height: 190px;
+    user-select: none;
+}
+
+/* Teclas Brancas */
+.key.white {
+    width: 62px;
+    height: 190px;
+    background: linear-gradient(to bottom, #ffffff 0%, #f2e6ea 100%);
+    border: 1px solid #411222;
+    border-radius: 0 0 8px 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 14px;
+    transition: transform 0.08s ease, background 0.1s ease;
+}
+
+.key.white span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #6d253d;
+}
+
+.key.white:hover {
+    background: #fcebf0;
+}
+
+.key.white.active {
+    background: #f4b6c6;
+    transform: translateY(3px);
+}
+
+/* Teclas Pretas (Sustenido) */
+.key.black {
+    position: absolute;
+    top: 0;
+    width: 38px;
+    height: 118px;
+    background: linear-gradient(to bottom, #2b0b15 0%, #140409 100%);
+    border: 1px solid #000000;
+    border-radius: 0 0 6px 6px;
+    z-index: 4;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.08s ease, background 0.1s ease;
+}
+
+.key.black:hover {
+    background: #4a1526;
+}
+
+.key.black.active {
+    background: #a83c5e;
+    transform: translateY(3px);
+}
+
+
+.b1 { left: 43px; }
+.b2 { left: 105px; }
+.b3 { left: 229px; }
+.b4 { left: 291px; }
+.b5 { left: 353px; }
+
+@media (max-width: 720px) {
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+    .key.white {
+        width: 38px;
+        height: 150px;
+    }
+    .key.black {
+        width: 24px;
+        height: 92px;
+    }
+    .b1 { left: 26px; }
+    .b2 { left: 64px; }
+    .b3 { left: 140px; }
+    .b4 { left: 178px; }
+    .b5 { left: 216px; }
+}

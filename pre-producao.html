@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pré-Produção - Portefólio</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="pre-producao.css">
+</head>
+<body>
+
+    <div class="split-page">
+        <!-- Imagem de fundo de piano -->
+        <img src="pré-producao.jpg" alt="Teclas de piano" class="bg-image">
+        <div class="bg-overlay"></div>
+
+        <!-- Cabeçalho -->
+        <header class="top-banner">
+            <nav class="top-nav">
+                <a href="fases.html" class="nav-btn">←</a>
+            </nav>
+
+            <div class="header-content">
+                <h1 class="page-title">PRÉ-PRODUÇÃO</h1>
+                <div class="title-divider"></div>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main class="content-stack">
+            
+            <!-- Caixa de Vidro com Texto sobre Pré-Produção -->
+            <div class="glass-card info-box">
+                <p class="intro-text">
+                    A <strong>pré-produção</strong> é a fase de planeamento e composição onde a música ganha estrutura antes de entrar oficialmente em estúdio. É aqui que se definem as ideias principais para evitar improvisos dispendiosos durante a gravação.
+                </p>
+
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <span>01. COMPOSIÇÃO</span>
+                        <p>Definição da melodia, harmonia, letra e estrutura da canção (estrofe, refrão, ponte).</p>
+                    </div>
+                    <div class="step-item">
+                        <span>02. ARRANJOS & TEMPO</span>
+                        <p>Escolha da tonalidade, do andamento (BPM) e dos instrumentos que vão compor a faixa.</p>
+                    </div>
+                    <div class="step-item">
+                        <span>03. MAQUETE (DEMO)</span>
+                        <p>Criação de um rascunho sonoro simples para testar ideias antes da captação definitiva.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secção do Piano Interativo -->
+            <div class="sub-header">
+                <h2 class="sub-title">ESBOÇO MELÓDICO</h2>
+                <p class="sub-hint">Clique nas teclas abaixo (ou use as teclas A, S, D, F, G, H, J, K) para testar ideias</p>
+            </div>
+
+            <div class="glass-card piano-box">
+                <div class="note-display" id="noteDisplay">Toque uma nota</div>
+
+                <div class="piano-keys">
+                    <!-- Teclas Brancas -->
+                    <button class="key white" data-note="Dó (C4)" data-freq="261.63" data-key="a"><span>Dó</span></button>
+                    <button class="key white" data-note="Ré (D4)" data-freq="293.66" data-key="s"><span>Ré</span></button>
+                    <button class="key white" data-note="Mi (E4)" data-freq="329.63" data-key="d"><span>Mi</span></button>
+                    <button class="key white" data-note="Fá (F4)" data-freq="349.23" data-key="f"><span>Fá</span></button>
+                    <button class="key white" data-note="Sol (G4)" data-freq="392.00" data-key="g"><span>Sol</span></button>
+                    <button class="key white" data-note="Lá (A4)" data-freq="440.00" data-key="h"><span>Lá</span></button>
+                    <button class="key white" data-note="Si (B4)" data-freq="493.88" data-key="j"><span>Si</span></button>
+                    <button class="key white" data-note="Dó (C5)" data-freq="523.25" data-key="k"><span>Dó</span></button>
+
+                    <!-- Teclas Pretas (Sustenido) -->
+                    <button class="key black b1" data-note="Dó# (C#4)" data-freq="277.18" data-key="w"></button>
+                    <button class="key black b2" data-note="Ré# (D#4)" data-freq="311.13" data-key="e"></button>
+                    <button class="key black b3" data-note="Fá# (F#4)" data-freq="369.99" data-key="t"></button>
+                    <button class="key black b4" data-note="Sol# (G#4)" data-freq="415.30" data-key="y"></button>
+                    <button class="key black b5" data-note="Lá# (A#4)" data-freq="466.16" data-key="u"></button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript do Piano -->
+    <script>
+        let audioCtx = null;
+        const display = document.getElementById('noteDisplay');
+        const teclas = document.querySelectorAll('.key');
+
+        function tocarNota(freq, nome, elemento) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            // Som suave estilo piano elétrico
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.1);
+
+            // Mostra o nome da nota e ilumina a tecla
+            display.textContent = nome;
+            elemento.classList.add('active');
+            setTimeout(() => elemento.classList.remove('active'), 200);
+        }
+
+        // Clique com o rato
+        teclas.forEach(tecla => {
+            tecla.addEventListener('mousedown', () => {
+                const freq = parseFloat(tecla.getAttribute('data-freq'));
+                const nome = tecla.getAttribute('data-note');
+                tocarNota(freq, nome, tecla);
+            });
+        });
+
+        // Suporte para teclado do computador
+        document.addEventListener('keydown', (e) => {
+            if (e.repeat) return;
+            const teclaPressionada = document.querySelector(`.key[data-key="${e.key.toLowerCase()}"]`);
+            if (teclaPressionada) {
+                const freq = parseFloat(teclaPressionada.getAttribute('data-freq'));
+                const nome = teclaPressionada.getAttribute('data-note');
+                tocarNota(freq, nome, teclaPressionada);
+            }
+        });
+    </script>
+
+</body>
+</html>

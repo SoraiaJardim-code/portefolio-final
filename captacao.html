@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captação e Gravação</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="captacao.css">
+</head>
+<body>
+
+    <div class="split-page">
+        <header class="top-banner">
+            <nav class="top-nav">
+                <a href="fases.html" class="nav-btn">←</a>
+            </nav>
+
+            <div class="header-content">
+                <h1 class="page-title">CAPTAÇÃO & GRAVAÇÃO</h1>
+                <div class="title-divider"></div>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal -->
+        <main class="content-stack">
+            
+            <!-- 1. Caixa de Vidro com Texto Explicativo -->
+            <div class="glass-card info-box">
+                <p class="intro-text">
+                    A <strong>captação</strong> é o momento em que o som acústico — como a voz humana ou instrumentos reais — é transformado em sinal elétrico e registado digitalmente. Uma boa gravação é a base para uma mistura limpa e profissional.
+                </p>
+
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <span>01. MICROFONAÇÃO</span>
+                        <p>Escolha do microfone ideal e da distância exata para captar o timbre sem ruídos indesejados.</p>
+                    </div>
+                    <div class="step-item">
+                        <span>02. INTERFACE DE ÁUDIO</span>
+                        <p>O equipamento que converte a onda sonora analógica em dados digitais para o computador.</p>
+                    </div>
+                    <div class="step-item">
+                        <span>03. CONTROLO DE GANHO</span>
+                        <p>Ajuste do nível de entrada para obter um sinal forte e claro, evitando distorção (<em>clipping</em>).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Simulador Interativo de Ganho e Onda Sonora -->
+            <div class="sub-header">
+                <h2 class="sub-title">CALIBRAÇÃO DE GANHO</h2>
+                <p class="sub-hint">Ajuste o ganho de entrada abaixo para encontrar o ponto ideal de gravação sem distorcer</p>
+            </div>
+
+            <div class="glass-card studio-box">
+                
+                <!-- Controlos Superiores -->
+                <div class="studio-controls">
+                    <button class="studio-btn active" id="simModeBtn">● SINAL DE ESTÚDIO</button>
+                    <button class="studio-btn" id="micModeBtn">🎙 USAR MICROFONE REAL</button>
+                </div>
+
+                <!-- Ecrã da Onda Sonora (Canvas) -->
+                <div class="waveform-screen">
+                    <canvas id="waveCanvas" width="600" height="130"></canvas>
+                    <span class="signal-badge ideal" id="signalBadge">NÍVEL IDEAL (-12 dB)</span>
+                </div>
+
+                <!-- Medidor de Decibéis (dB) -->
+                <div class="db-meter-wrapper">
+                    <div class="db-labels">
+                        <span>-48 dB (Baixo)</span>
+                        <span>-12 dB (Ideal)</span>
+                        <span>0 dB (Clipping!)</span>
+                    </div>
+                    <div class="db-bar">
+                        <div class="db-fill" id="dbFill"></div>
+                    </div>
+                </div>
+
+                <!-- Controlo Deslizante de Ganho (Gain) -->
+                <div class="gain-control">
+                    <label for="gainSlider">GANHO DO PRÉ-AMPLIFICADOR: <strong id="gainValue">55%</strong></label>
+                    <input type="range" id="gainSlider" min="5" max="100" value="55">
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript: Onda Sonora e Simulador de Ganho -->
+    <script>
+        const canvas = document.getElementById('waveCanvas');
+        const ctxCanvas = canvas.getContext('2d');
+        const gainSlider = document.getElementById('gainSlider');
+        const gainValue = document.getElementById('gainValue');
+        const dbFill = document.getElementById('dbFill');
+        const signalBadge = document.getElementById('signalBadge');
+
+        const simModeBtn = document.getElementById('simModeBtn');
+        const micModeBtn = document.getElementById('micModeBtn');
+
+        let modoMic = false;
+        let audioCtx = null;
+        let analyser = null;
+        let dataArray = null;
+        let micStream = null;
+        let fase = 0;
+
+        // Atualiza o valor visual do Ganho
+        gainSlider.addEventListener('input', () => {
+            gainValue.textContent = gainSlider.value + '%';
+        });
+
+        // Alternar para Modo Simulado
+        simModeBtn.addEventListener('click', () => {
+            modoMic = false;
+            simModeBtn.classList.add('active');
+            micModeBtn.classList.remove('active');
+            if (micStream) {
+                micStream.getTracks().forEach(track => track.stop());
+                micStream = null;
+            }
+        });
+
+        // Alternar para Microfone Real
+        micModeBtn.addEventListener('click', async () => {
+            try {
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioCtx.createMediaStreamSource(micStream);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 256;
+                source.connect(analyser);
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+                modoMic = true;
+                micModeBtn.classList.add('active');
+                simModeBtn.classList.remove('active');
+            } catch (err) {
+                alert('Não foi possível aceder ao microfone. A manter o modo de sinal simulado.');
+            }
+        });
+
+        // Atualiza o medidor de dB e o alerta de Clipping
+        function atualizarMedidor(nivelPercentagem) {
+            const clamped = Math.min(100, Math.max(2, nivelPercentagem));
+            dbFill.style.width = clamped + '%';
+
+            if (clamped < 30) {
+                dbFill.style.background = '#f4b6c6';
+                signalBadge.textContent = 'SINAL MUITO BAIXO (RUÍDO)';
+                signalBadge.className = 'signal-badge low';
+            } else if (clamped <= 82) {
+                dbFill.style.background = '#7ce0a3';
+                signalBadge.textContent = 'NÍVEL IDEAL (-12 dB)';
+                signalBadge.className = 'signal-badge ideal';
+            } else {
+                dbFill.style.background = '#ff4d6d';
+                signalBadge.textContent = 'ALERTA: DISTORÇÃO (CLIPPING)';
+                signalBadge.className = 'signal-badge clip';
+            }
+        }
+
+        // Loop de animação da onda sonora
+        function desenharOnda() {
+            requestAnimationFrame(desenharOnda);
+            ctxCanvas.clearRect(0, 0, canvas.width, canvas.height);
+
+            const ganho = gainSlider.value / 100;
+            const centroY = canvas.height / 2;
+
+            // Linha central de referência
+            ctxCanvas.strokeStyle = 'rgba(244, 182, 198, 0.15)';
+            ctxCanvas.lineWidth = 1;
+            ctxCanvas.beginPath();
+            ctxCanvas.moveTo(0, centroY);
+            ctxCanvas.lineTo(canvas.width, centroY);
+            ctxCanvas.stroke();
+
+            ctxCanvas.lineWidth = 2.5;
+            ctxCanvas.beginPath();
+
+            if (modoMic && analyser) {
+                analyser.getByteTimeDomainData(dataArray);
+                let soma = 0;
+                const sliceWidth = canvas.width / dataArray.length;
+                let x = 0;
+
+                for (let i = 0; i < dataArray.length; i++) {
+                    const v = (dataArray[i] - 128) / 128;
+                    const amplificado = v * (ganho * 2.5);
+                    soma += Math.abs(amplificado);
+
+                    // Corta o topo se passar do limite (efeito visual de clipping)
+                    const limitado = Math.max(-0.95, Math.min(0.95, amplificado));
+                    const y = centroY + limitado * (centroY - 8);
+
+                    if (i === 0) ctxCanvas.moveTo(x, y);
+                    else ctxCanvas.lineTo(x, y);
+                    x += sliceWidth;
+                }
+
+                const nivelMedio = (soma / dataArray.length) * 280;
+                atualizarMedidor(nivelMedio);
+                ctxCanvas.strokeStyle = nivelMedio > 82 ? '#ff4d6d' : '#f4b6c6';
+
+                             } else {
+                // Onda simulada orgânica
+                fase += 0.06;
+                const amplitude = ganho * (centroY - 6);
+                const isClipping = ganho > 0.82;
+
+                for (let x = 0; x < canvas.width; x++) {
+                    const ondaBase = Math.sin(x * 0.03 + fase) * Math.cos(x * 0.012 - fase * 0.5);
+                    let deslocamento = ondaBase * amplitude;
+
+                    // Simula o corte quadrado na onda quando há excesso de ganho
+                    const limite = centroY - 10;
+                    if (deslocamento > limite) deslocamento = limite;
+                    if (deslocamento < -limite) deslocamento = -limite;
+
+                    const y = centroY + deslocamento;
+                    if (x === 0) ctxCanvas.moveTo(x, y);
+                    else ctxCanvas.lineTo(x, y);
+                }
+
+                atualizarMedidor(ganho * 100);
+                ctxCanvas.strokeStyle = isClipping ? '#ff4d6d' : '#f4b6c6';
+            }
+
+            ctxCanvas.stroke();
+        }
+
+        desenharOnda();
+    </script>
+
+</body>
+</html>
