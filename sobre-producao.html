@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre a Produção Musical - Portefólio</title>
-    <!-- Fontes -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="paginas.css">
 </head>
 <body>
@@ -16,24 +15,179 @@
         <header class="top-banner">
             <nav class="top-nav">
                 <a href="indice.html" class="nav-btn">←</a>
-                <a href="fases.html" class="nav-btn">→</a>
+                <a href="sobre-producao-2.html" class="nav-btn">→</a>
             </nav>
 
-            <h1 class="page-title">SOBRE A PRODUÇÃO<br>MUSICAL</h1>
+            <div class="header-content">
+                <h1 class="page-title">SOBRE A PRODUÇÃO<br>MUSICAL</h1>
+                <div class="title-divider"></div>
+            </div>
         </header>
-
-     
         <section class="bottom-hero">
-            <div class="overlay-content">
-                <p>
-                    A produção musical é o processo criativo e técnico que transforma uma ideia ou canção numa obra fonográfica pronta para ser publicada.
-                </p>
+            <img src="mesa.jpg" alt="Mesa de mistura" class="bg-image">
+            <div class="bg-overlay"></div>
 
+                        <div class="overlay-card">
+              
+                <div class="card-tabs">
+                    <button class="tab-btn active" data-tab="definicao">Conceito</button>
+                    <button class="tab-btn" data-tab="evolucao">Evolução</button>
+                    <button class="tab-btn" data-tab="formatos">Analógico vs. Digital</button>
+                    <button class="tab-btn" data-tab="aplicacoes">Onde se Aplica</button>
+                </div>
 
-                
+            
+                <div class="tab-content active" id="definicao">
+                    <p>
+                        A produção musical é o processo criativo e técnico que transforma uma ideia ou canção numa obra fonográfica pronta para ser publicada.
+                    </p>
+                    <div class="info-tags">
+                        <span>Identidade Sonora</span>
+                        <span>Arranjo</span>
+                        <span>Qualidade Técnica</span>
+                    </div>
+                </div>
+
+           
+                <div class="tab-content" id="evolucao">
+                    <p>
+                        Desde os primeiros registos mecânicos em vinil e fita magnética até aos estúdios modernos, a produção evoluiu de grandes salas de gravação para a liberdade criativa dos <em>home studios</em> atuais.
+                    </p>
+                    <div class="info-tags">
+                        <span>Fita Magnética</span>
+                        <span>Era MIDI</span>
+                        <span>Home Studio</span>
+                    </div>
+                </div>
+
+                 <div class="tab-content" id="formatos">
+                    <p>
+                        Enquanto a produção <strong>analógica</strong> valoriza o calor sonoro de mesas físicas e válvulas, a produção <strong>digital</strong> oferece precisão cirúrgica, flexibilidade e acesso imediato a milhares de timbres.
+                    </p>
+                    <div class="info-tags">
+                        <span>Calor Harmónico</span>
+                        <span>Precisão Digital</span>
+                        <span>Fluxo Híbrido</span>
+                    </div>
+                </div>
+
+          
+                <div class="tab-content" id="aplicacoes">
+                    <p>
+                        Para além dos álbuns e plataformas de <em>streaming</em>, a produção musical é essencial na criação de bandas sonoras para cinema, ambientes imersivos em videojogos e identidade sonora para marcas.
+                    </p>
+                    <div class="info-tags">
+                        <span>Streaming & Álbuns</span>
+                        <span>Cinema & TV</span>
+                        <span>Videojogos</span>
+                    </div>
+                </div>
+
+             
+                <div class="audio-experience">
+                    <button class="sound-toggle" id="soundBtn">
+                        <span class="play-icon" id="playIcon">▶</span>
+                        <span id="soundLabel">ATIVAR AMBIENTE SONORO</span>
+                    </button>
+                    <div class="equalizer" id="equalizer">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
             </div>
         </section>
     </div>
 
-</body>
-</html>
+  
+    <script>
+        const botoes = document.querySelectorAll('.tab-btn');
+        const conteudos = document.querySelectorAll('.tab-content');
+        let abaAtiva = 'definicao';
+             botoes.forEach(botao => {
+             botao.addEventListener('click', () => {
+                botoes.forEach(b => b.classList.remove('active'));
+                conteudos.forEach(c => c.classList.remove('active'));
+
+                botao.classList.add('active');
+                abaAtiva = botao.getAttribute('data-tab');
+                document.getElementById(abaAtiva).classList.add('active');
+
+      
+                if (isPlaying) {
+                    tocarAcordeTema(abaAtiva);
+                }
+            });
+        });
+
+      
+        let audioCtx = null;
+        let osciladoresAtivos = [];
+        let isPlaying = false;
+
+        const soundBtn = document.getElementById('soundBtn');
+        const soundLabel = document.getElementById('soundLabel');
+        const playIcon = document.getElementById('playIcon');
+        const equalizer = document.getElementById('equalizer');
+
+        // Acordes diferentes para cada separador (frequências em Hz)
+        const acordesPorTema = {
+            definicao: [261.63, 329.63, 392.00, 493.88], // Dó Maior com 7ª (harmonioso)
+            evolucao: [220.00, 261.63, 329.63, 392.00],  // Lá Menor com 7ª (nostálgico)
+            formatos: [196.00, 246.94, 293.66, 369.99],  // Sol Maior com 7ª (caloroso)
+            aplicacoes: [174.61, 220.00, 261.63, 329.63] // Fá Maior com 7ª (cinematográfico)
+        };
+
+        function pararSom() {
+            osciladoresAtivos.forEach(item => {
+                item.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+                setTimeout(() => item.osc.stop(), 520);
+            });
+            osciladoresAtivos = [];
+        }
+
+        function tocarAcordeTema(tema) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            pararSom();
+
+            const notas = acordesPorTema[tema];
+            notas.forEach(freq => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                // Onda triangular suavizada para parecer um teclado elétrico/pad
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.8);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+
+                osciladoresAtivos.push({ osc, gain });
+            });
+        }
+
+        soundBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                isPlaying = true;
+                tocarAcordeTema(abaAtiva);
+                soundBtn.classList.add('playing');
+                equalizer.classList.add('active');
+                playIcon.textContent = '❚❚';
+                soundLabel.textContent = 'PAUSAR AMBIENTE SONORO';
+            } else {
+                isPlaying = false;
+                pararSom();
+                soundBtn.classList.remove('playing');
+                equalizer.classList.remove('active');
+                playIcon.textContent = '▶';
+                soundLabel.textContent = 'ATIVAR AMBIENTE SONORO';
+            }
+        });
+    </script>
+
+
+                      

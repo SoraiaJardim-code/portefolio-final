@@ -143,6 +143,28 @@ body {
 }
 
 
+@view-transition {
+    navigation: auto;
+}
+
+
+body {
+    animation: entrarPagina 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes entrarPagina {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
 @media (max-width: 960px) {
     .cards-container {
         grid-template-columns: repeat(2, 1fr);

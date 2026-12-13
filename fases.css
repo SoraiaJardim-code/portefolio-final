@@ -111,6 +111,34 @@ body, html {
     color: #ffffff;
 }
 
+.title-divider {
+    width: 65px;
+    height: 1px;
+    background-color: rgba(244, 182, 198, 0.55);
+    margin: 22px auto 0;
+}
+
+
+@view-transition {
+    navigation: auto;
+}
+
+body {
+    animation: entrarPagina 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes entrarPagina {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
 
 @media (max-width: 900px) {
     .phases-page {

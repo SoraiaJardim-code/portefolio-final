@@ -1,0 +1,286 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+body, html {
+    height: 100%;
+    background-color: #6d253d;
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+    animation: entrarPagina 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes entrarPagina {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.split-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.top-banner {
+    background-color: #6d253d;
+    padding: 25px 55px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 3;
+}
+
+.top-nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.nav-btn {
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: #f4b6c6;
+    transition: opacity 0.3s ease;
+}
+
+.nav-btn:hover {
+    opacity: 0.7;
+}
+
+.header-content {
+    text-align: center;
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.4rem;
+    font-weight: 400;
+    line-height: 1.08;
+    color: #f4b6c6;
+    letter-spacing: 1px;
+}
+
+.title-divider {
+    width: 65px;
+    height: 1px;
+    background-color: rgba(244, 182, 198, 0.55);
+    margin: 20px auto 0;
+}
+
+
+.bottom-hero {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 30px;
+    overflow: hidden;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #6d253d 0%, rgba(109, 37, 61, 0.45) 18%, rgba(85, 25, 45, 0.72) 100%);
+    z-index: 2;
+}
+
+
+.overlay-card.mixer-card {
+    position: relative;
+    z-index: 3;
+    max-width: 780px;
+    width: 100%;
+    padding: 30px 38px;
+    background: rgba(65, 18, 34, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(244, 182, 198, 0.25);
+    border-radius: 14px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+}
+
+.mixer-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(244, 182, 198, 0.25);
+}
+
+.master-play-btn {
+    background-color: #f4b6c6;
+    color: #411222;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 10px 26px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.master-play-btn:hover {
+    transform: scale(1.04);
+    background-color: #ffffff;
+}
+
+.mixer-hint {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.98rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+}
+
+/* Grelha dos 4 Canais */
+.mixer-channels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.channel {
+    background: rgba(35, 10, 18, 0.5);
+    border: 1px solid rgba(244, 182, 198, 0.22);
+    border-radius: 12px;
+    padding: 18px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+
+.vu-meter {
+    width: 8px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.vu-fill {
+    width: 100%;
+    height: 5%;
+    background: linear-gradient(to top, #f4b6c6, #ffffff);
+    border-radius: 4px;
+    transition: height 0.12s ease;
+}
+
+
+.fader-track {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fader {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100px;
+    height: 6px;
+    background: rgba(244, 182, 198, 0.25);
+    border-radius: 4px;
+    outline: none;
+    transform: rotate(-90deg);
+    cursor: pointer;
+}
+
+.fader::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 24px;
+    border-radius: 4px;
+    background: #f4b6c6;
+    border: 2px solid #411222;
+    cursor: grab;
+}
+
+.fader::-moz-range-thumb {
+    width: 16px;
+    height: 24px;
+    border-radius: 4px;
+    background: #f4b6c6;
+    border: 2px solid #411222;
+    cursor: grab;
+}
+
+/* Botão MUTE */
+.mute-btn {
+    background: transparent;
+    border: 1px solid rgba(244, 182, 198, 0.45);
+    color: #f4b6c6;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mute-btn.muted {
+    background-color: #d94167;
+    border-color: #d94167;
+    color: #ffffff;
+}
+
+.channel-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+
+@media (max-width: 650px) {
+    .top-banner {
+        padding: 20px 25px 30px;
+    }
+    .page-title {
+        font-size: 2.3rem;
+    }
+    .mixer-channels {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

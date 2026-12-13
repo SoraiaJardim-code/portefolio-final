@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de Mistura Interativa - Portefólio</title>
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="produção2.css">
+</head>
+<body>
+
+    <div class="split-page">
+
+        <header class="top-banner">
+            <nav class="top-nav">
+                <a href="fases.html" class="nav-btn">←</a>
+                
+            </nav>
+
+            <div class="header-content">
+                <h1 class="page-title">MESA DE MISTURA<br>INTERATIVA</h1>
+                <div class="title-divider"></div>
+            </div>
+        </header>
+
+     
+        <section class="bottom-hero">
+            <div class="bg-overlay"></div>
+
+          
+            <div class="overlay-card mixer-card">
+                
+                <!-- Controlo Principal (Master) -->
+                <div class="mixer-topbar">
+                    <button class="master-play-btn" id="masterPlayBtn">▶ INICIAR MISTURA</button>
+                    <span class="mixer-hint" id="mixerStatus">Ajuste os faders abaixo para equilibrar cada instrumento</span>
+                </div>
+
+                <!-- 4 Canais da Mesa -->
+                <div class="mixer-channels">
+                    
+                    <!-- Canal 1: Ritmo -->
+                    <div class="channel" data-channel="ritmo">
+                        <div class="vu-meter"><div class="vu-fill" id="vu-ritmo"></div></div>
+                        <div class="fader-track">
+                            <input type="range" min="0" max="100" value="80" class="fader" id="vol-ritmo">
+                        </div>
+                        <button class="mute-btn" data-mute="ritmo">MUTE</button>
+                        <span class="channel-name">RITMO</span>
+                    </div>
+
+                    <!-- Canal 2: Baixo -->
+                    <div class="channel" data-channel="baixo">
+                        <div class="vu-meter"><div class="vu-fill" id="vu-baixo"></div></div>
+                        <div class="fader-track">
+                            <input type="range" min="0" max="100" value="75" class="fader" id="vol-baixo">
+                        </div>
+                        <button class="mute-btn" data-mute="baixo">MUTE</button>
+                        <span class="channel-name">BAIXO</span>
+                    </div>
+
+                    <!-- Canal 3: Acordes -->
+                    <div class="channel" data-channel="acordes">
+                        <div class="vu-meter"><div class="vu-fill" id="vu-acordes"></div></div>
+                        <div class="fader-track">
+                            <input type="range" min="0" max="100" value="65" class="fader" id="vol-acordes">
+                        </div>
+                        <button class="mute-btn" data-mute="acordes">MUTE</button>
+                        <span class="channel-name">ACORDES</span>
+                    </div>
+
+                    <!-- Canal 4: Melodia -->
+                    <div class="channel" data-channel="melodia">
+                        <div class="vu-meter"><div class="vu-fill" id="vu-melodia"></div></div>
+                        <div class="fader-track">
+                            <input type="range" min="0" max="100" value="50" class="fader" id="vol-melodia">
+                        </div>
+                        <button class="mute-btn" data-mute="melodia">MUTE</button>
+                        <span class="channel-name">MELODIA</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript: Motor de Áudio da Mesa de Mistura -->
+    <script>
+        let audioCtx = null;
+        let isPlaying = false;
+        let loopId = null;
+        let step = 0;
+
+        const mutes = { ritmo: false, baixo: false, acordes: false, melodia: false };
+        const masterBtn = document.getElementById('masterPlayBtn');
+        const statusText = document.getElementById('mixerStatus');
+
+        // Botões MUTE individuais
+        document.querySelectorAll('.mute-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const canal = btn.getAttribute('data-mute');
+                mutes[canal] = !mutes[canal];
+                btn.classList.toggle('muted', mutes[canal]);
+                if (mutes[canal]) {
+                    document.getElementById(`vu-${canal}`).style.height = '0%';
+                }
+            });
+        });
+
+     
+        function getVolume(canal) {
+            if (mutes[canal]) return 0;
+            return document.getElementById(`vol-${canal}`).value / 100;
+        }
+
+     
+        function pulsarVU(canal, nivel) {
+            const barra = document.getElementById(`vu-${canal}`);
+            barra.style.height = `${nivel * 100}%`;
+            setTimeout(() => {
+                barra.style.height = '5%';
+            }, 180);
+        }
+
+        // Sintetizador de notas e percussão
+        function tocarSom(freq, duracao, tipo, ganho) {
+            if (ganho <= 0.001) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = tipo;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            gain.gain.setValueAtTime(ganho, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duracao);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duracao);
+        }
+
+        // Botão Play / Stop da Mesa
+        masterBtn.addEventListener('click', () => {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            if (!isPlaying) {
+                isPlaying = true;
+                masterBtn.textContent = '❚❚ PARAR MISTURA';
+                masterBtn.classList.add('active');
+                statusText.textContent = 'Mesa ativa — experimente silenciar canais ou subir os faders';
+
+                loopId = setInterval(() => {
+                    // 1. Canal RITMO (Bombo nos tempos pares, caixa nos ímpares)
+                    const volRitmo = getVolume('ritmo');
+                    if (volRitmo > 0) {
+                        if (step % 2 === 0) {
+                            tocarSom(110, 0.14, 'triangle', volRitmo * 0.18);
+                            pulsarVU('ritmo', volRitmo * 0.9);
+                        } else {
+                            tocarSom(240, 0.08, 'square', volRitmo * 0.04);
+                            pulsarVU('ritmo', volRitmo * 0.6);
+                        }
+                    }
+
+                    // 2. Canal BAIXO (Linha grave)
+                    const volBaixo = getVolume('baixo');
+                    const notasBaixo = [65.41, 65.41, 87.31, 73.42, 65.41, 65.41, 98.00, 87.31];
+                    if (volBaixo > 0 && step % 2 === 0) {
+                        tocarSom(notasBaixo[step], 0.35, 'sine', volBaixo * 0.22);
+                        pulsarVU('baixo', volBaixo * 0.85);
+                    }
+
+                    // 3. Canal ACORDES (Harmonia suave a cada 4 tempos)
+                    const volAcordes = getVolume('acordes');
+                    if (volAcordes > 0 && step % 4 === 0) {
+                        const acorde = step === 0 ? [261.63, 329.63, 392.00] : [220.00, 261.63, 329.63];
+                        acorde.forEach(n => tocarSom(n, 0.9, 'sine', volAcordes * 0.045));
+                        pulsarVU('acordes', volAcordes * 0.75);
+                    }
+
+                    // 4. Canal MELODIA (Notas agudas espaçadas)
+                    const volMelodia = getVolume('melodia');
+                    const notasMelodia = [523.25, 0, 659.25, 587.33, 523.25, 0, 783.99, 659.25];
+                    if (volMelodia > 0 && notasMelodia[step] > 0) {
+                        tocarSom(notasMelodia[step], 0.3, 'triangle', volMelodia * 0.06);
+                        pulsarVU('melodia', volMelodia * 0.8);
+                    }
+
+                    step = (step + 1) % 8;
+                }, 280);
+
+            } else {
+                isPlaying = false;
+                clearInterval(loopId);
+                step = 0;
+                masterBtn.textContent = '▶ INICIAR MISTURA';
+                masterBtn.classList.remove('active');
+                statusText.textContent = 'Ajuste os faders abaixo para equilibrar cada instrumento';
+            }
+        });
+    </script>
+
+</body>
+</html>
