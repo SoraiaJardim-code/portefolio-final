@@ -32,15 +32,29 @@ body, html {
     z-index: 1;
 }
 
+
+.top-banner {
+    background: transparent !important;
+}
+
+
 .bg-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, #6d253d 0%, rgba(109, 37, 61, 0.68) 28%, rgba(75, 20, 38, 0.88) 100%);
+    background: linear-gradient(
+        to bottom,
+        #6d253d 0%,
+        #6d253d 18%,
+        rgba(109, 37, 61, 0.85) 26%,
+        rgba(109, 37, 61, 0.45) 40%,
+        rgba(85, 25, 45, 0.68) 100%
+    ) !important;
     z-index: 2;
 }
+
 
 .top-banner {
     position: relative;

@@ -30,7 +30,7 @@ body, html {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 1;
+    z-index: 1; 
 }
 
 .bg-overlay {
@@ -39,20 +39,43 @@ body, html {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, #6d253d 0%, rgba(109, 37, 61, 0.65) 28%, rgba(75, 20, 38, 0.85) 100%);
+    background: linear-gradient(
+        to bottom,
+        #6d253d 0%,
+        #6d253d 18%,
+        rgba(109, 37, 61, 0.85) 26%,
+        rgba(109, 37, 61, 0.45) 40%,
+        rgba(85, 25, 45, 0.68) 100%
+    );
     z-index: 2;
 }
-
 
 .top-banner {
     position: relative;
     z-index: 3;
-    background-color: #6d253d;
+    background: transparent; 
     padding: 25px 55px 35px;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
+
+
+.top-banner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 25px 55px 35px !important;
+}
+
+.header-content,
+.content-stack {
+    width: 100% !important;
+    max-width: 860px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+
 
 .top-nav {
     width: 100%;
@@ -106,15 +129,17 @@ body, html {
 }
 
 
+
 .glass-card {
     width: 100%;
-    background: rgba(65, 18, 34, 0.42);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(244, 182, 198, 0.28);
-    border-radius: 14px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+    background: rgba(65, 18, 34, 0.32); 
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(244, 182, 198, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
 }
+
 
 .info-box {
     padding: 36px 44px;
@@ -136,12 +161,6 @@ body, html {
     gap: 20px;
 }
 
-.step-item {
-    background: rgba(35, 10, 18, 0.35);
-    border: 1px solid rgba(244, 182, 198, 0.18);
-    border-radius: 10px;
-    padding: 18px 16px;
-}
 
 .step-item span {
     display: block;
@@ -153,10 +172,10 @@ body, html {
     margin-bottom: 8px;
 }
 
-.step-item p {
-    font-size: 0.98rem;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.9);
+.step-item {
+    background: transparent;
+    border: none;
+    padding: 4px 0;
 }
 
 
