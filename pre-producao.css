@@ -159,7 +159,7 @@ body, html {
     color: rgba(255, 255, 255, 0.9);
 }
 
-/* Subtítulo do Piano */
+
 .sub-header {
     text-align: center;
     margin-bottom: 24px;
@@ -181,10 +181,11 @@ body, html {
     color: rgba(255, 255, 255, 0.85);
 }
 
-/* Piano Interativo */
+
 .piano-box {
-    max-width: 660px;
-    padding: 28px 30px 35px;
+    width: 100%;
+    max-width: 860px; 
+    padding: 32px 44px 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -199,20 +200,21 @@ body, html {
     border: 1px solid rgba(244, 182, 198, 0.25);
     padding: 8px 24px;
     border-radius: 20px;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
 }
 
 .piano-keys {
     position: relative;
     display: flex;
-    height: 190px;
+    width: 100%;
+    height: 230px; 
     user-select: none;
 }
 
-/* Teclas Brancas */
+
 .key.white {
-    width: 62px;
-    height: 190px;
+    flex: 1;
+    height: 100%;
     background: linear-gradient(to bottom, #ffffff 0%, #f2e6ea 100%);
     border: 1px solid #411222;
     border-radius: 0 0 8px 8px;
@@ -220,13 +222,13 @@ body, html {
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding-bottom: 14px;
+    padding-bottom: 16px;
     transition: transform 0.08s ease, background 0.1s ease;
 }
 
 .key.white span {
     font-family: 'Cinzel', serif;
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     font-weight: 600;
     color: #6d253d;
 }
@@ -240,12 +242,12 @@ body, html {
     transform: translateY(3px);
 }
 
-/* Teclas Pretas (Sustenido) */
+
 .key.black {
     position: absolute;
     top: 0;
-    width: 38px;
-    height: 118px;
+    width: 7.5%;
+    height: 62%;
     background: linear-gradient(to bottom, #2b0b15 0%, #140409 100%);
     border: 1px solid #000000;
     border-radius: 0 0 6px 6px;
@@ -265,27 +267,20 @@ body, html {
 }
 
 
-.b1 { left: 43px; }
-.b2 { left: 105px; }
-.b3 { left: 229px; }
-.b4 { left: 291px; }
-.b5 { left: 353px; }
+.b1 { left: 8.75%; }
+.b2 { left: 21.25%; }
+.b3 { left: 46.25%; }
+.b4 { left: 58.75%; }
+.b5 { left: 71.25%; }
 
 @media (max-width: 720px) {
     .steps-grid {
         grid-template-columns: 1fr;
     }
-    .key.white {
-        width: 38px;
-        height: 150px;
+    .piano-box {
+        padding: 24px 18px 30px;
     }
-    .key.black {
-        width: 24px;
-        height: 92px;
+    .piano-keys {
+        height: 170px;
     }
-    .b1 { left: 26px; }
-    .b2 { left: 64px; }
-    .b3 { left: 140px; }
-    .b4 { left: 178px; }
-    .b5 { left: 216px; }
 }

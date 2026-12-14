@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mistura e Masterização - Portefólio</title>
-    <!-- Fontes -->
+    <title>Mistura e Masterização</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -13,11 +12,10 @@
 <body>
 
     <div class="split-page">
-        <!-- Cabeçalho Principal: MISTURA -->
         <header class="top-banner">
             <nav class="top-nav">
                 <a href="fases.html" class="nav-btn">←</a>
-               
+                <a href="indice.html" class="nav-btn">→</a>
             </nav>
 
             <div class="header-content">
@@ -25,10 +23,15 @@
                 <div class="title-divider"></div>
             </div>
         </header>
-                <div class="content-stack">
+
+        <!-- Secção Inferior com a Imagem de Fundo (que faltava) -->
+        <section class="bottom-hero">
+            <img src="Mesa.jpg" alt="Mesa de mistura" class="bg-image">
+            <div class="bg-overlay"></div>
+
+            <div class="content-stack">
                 
-                    <!-- 1. Caixa de Vidro com Informações sobre Mistura e Masterização -->
-                                     <!-- Caixa de Vidro com mais informação sobre a Mistura -->
+                <!-- 1. Caixa de Vidro com Informações -->
                 <div class="overlay-card info-glass-card">
                     <p class="mix-main-text">
                         A <strong>mistura</strong> é a etapa onde todos os instrumentos e vozes gravados são equilibrados em volume, panorâmica, equalização e efeitos para soarem como um todo coeso e envolvente.
@@ -50,12 +53,13 @@
                     </div>
                 </div>
 
+                <!-- 2. Subtítulo da Mesa -->
                 <div class="sub-header">
                     <h2 class="sub-title">MESA DE MISTURA<br>INTERATIVA</h2>
                     <div class="title-divider"></div>
                 </div>
 
-              
+                <!-- 3. Mesa de Mistura Interativa -->
                 <div class="overlay-card mixer-card">
                     <div class="mixer-topbar">
                         <button class="master-play-btn" id="masterPlayBtn">▶ INICIAR MISTURA</button>
@@ -100,7 +104,6 @@
                         </div>
                     </div>
                 </div>
-                
 
             </div>
         </section>
@@ -122,19 +125,19 @@
                 mutes[canal] = !mutes[canal];
                 btn.classList.toggle('muted', mutes[canal]);
                 if (mutes[canal]) {
-                    document.getElementById(`vu-${canal}`).style.height = '0%';
+                    document.getElementById('vu-' + canal).style.height = '0%';
                 }
             });
         });
 
         function getVolume(canal) {
             if (mutes[canal]) return 0;
-            return document.getElementById(`vol-${canal}`).value / 100;
+            return document.getElementById('vol-' + canal).value / 100;
         }
 
         function pulsarVU(canal, nivel) {
-            const barra = document.getElementById(`vu-${canal}`);
-            barra.style.height = `${nivel * 100}%`;
+            const barra = document.getElementById('vu-' + canal);
+            barra.style.height = (nivel * 100) + '%';
             setTimeout(() => {
                 barra.style.height = '5%';
             }, 180);
@@ -156,62 +159,73 @@
             osc.stop(audioCtx.currentTime + duracao);
         }
 
-        masterBtn.addEventListener('click', () => {
+        function iniciarLoop() {
+            const notasBaixo = [65.41, 65.41, 87.31, 73.42, 65.41, 65.41, 98.00, 87.31];
+            const notasMelodia = [523.25, 0, 659.25, 587.33, 523.25, 0, 783.99, 659.25];
+
+            loopId = setInterval(() => {
+                const volRitmo = getVolume('ritmo');
+                if (volRitmo > 0) {
+                    if (step % 2 === 0) {
+                        tocarSom(110, 0.14, 'triangle', volRitmo * 0.18);
+                        pulsarVU('ritmo', volRitmo * 0.9);
+                    } else {
+                        tocarSom(240, 0.08, 'square', volRitmo * 0.04);
+                        pulsarVU('ritmo', volRitmo * 0.6);
+                    }
+                }
+
+                const volBaixo = getVolume('baixo');
+                if (volBaixo > 0 && step % 2 === 0) {
+                    tocarSom(notasBaixo[step], 0.35, 'sine', volBaixo * 0.22);
+                    pulsarVU('baixo', volBaixo * 0.85);
+                }
+
+                const volAcordes = getVolume('acordes');
+                if (volAcordes > 0 && step % 4 === 0) {
+                    const acorde = step === 0 ? [261.63, 329.63, 392.00] : [220.00, 261.63, 329.63];
+                    acorde.forEach(n => tocarSom(n, 0.9, 'sine', volAcordes * 0.045));
+                    pulsarVU('acordes', volAcordes * 0.75);
+                }
+
+                const volMelodia = getVolume('melodia');
+                if (volMelodia > 0 && notasMelodia[step] > 0) {
+                    tocarSom(notasMelodia[step], 0.3, 'triangle', volMelodia * 0.06);
+                    pulsarVU('melodia', volMelodia * 0.8);
+                }
+
+                step = (step + 1) % 8;
+            }, 280);
+        }
+
+        function pararLoop() {
+            clearInterval(loopId);
+            step = 0;
+        }
+                masterBtn.textContent = '▶ INICIAR MISTURA';
+
+                        masterBtn.addEventListener('click', () => {
             if (!audioCtx) {
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             }
 
-            if (!isPlaying) {
-                isPlaying = true;
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isPlaying = !isPlaying;
+
+            if (isPlaying) {
                 masterBtn.textContent = '❚❚ PARAR MISTURA';
                 statusText.textContent = 'Mesa ativa — experimente silenciar canais ou subir os faders';
-
-                const notasBaixo = [65.41, 65.41, 87.31, 73.42, 65.41, 65.41, 98.00, 87.31];
-                const notasMelodia = [523.25, 0, 659.25, 587.33, 523.25, 0, 783.99, 659.25];
-
-                loopId = setInterval(() => {
-                    const volRitmo = getVolume('ritmo');
-                    if (volRitmo > 0) {
-                        if (step % 2 === 0) {
-                            tocarSom(110, 0.14, 'triangle', volRitmo * 0.18);
-                            pulsarVU('ritmo', volRitmo * 0.9);
-                        } else {
-                            tocarSom(240, 0.08, 'square', volRitmo * 0.04);
-                            pulsarVU('ritmo', volRitmo * 0.6);
-                        }
-                    }
-
-                    const volBaixo = getVolume('baixo');
-                    if (volBaixo > 0 && step % 2 === 0) {
-                        tocarSom(notasBaixo[step], 0.35, 'sine', volBaixo * 0.22);
-                        pulsarVU('baixo', volBaixo * 0.85);
-                    }
-
-                    const volAcordes = getVolume('acordes');
-                    if (volAcordes > 0 && step % 4 === 0) {
-                        const acorde = step === 0 ? [261.63, 329.63, 392.00] : [220.00, 261.63, 329.63];
-                        acorde.forEach(n => tocarSom(n, 0.9, 'sine', volAcordes * 0.045));
-                        pulsarVU('acordes', volAcordes * 0.75);
-                    }
-
-                    const volMelodia = getVolume('melodia');
-                    if (volMelodia > 0 && notasMelodia[step] > 0) {
-                        tocarSom(notasMelodia[step], 0.3, 'triangle', volMelodia * 0.06);
-                        pulsarVU('melodia', volMelodia * 0.8);
-                    }
-
-                    step = (step + 1) % 8;
-                }, 280);
-
+                iniciarLoop();
             } else {
-                isPlaying = false;
-                clearInterval(loopId);
-                step = 0;
                 masterBtn.textContent = '▶ INICIAR MISTURA';
                 statusText.textContent = 'Ajuste os faders abaixo para equilibrar cada instrumento';
+                pararLoop();
             }
         });
     </script>
-
 </body>
 </html>
+
