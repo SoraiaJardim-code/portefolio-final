@@ -3,33 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produtor Engenheiro - Portefólio</title>
-    <!-- Fontes -->
+    <title>Produtor Engenheiro</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="produtor-engenheiro.css">
 </head>
 <body>
 
     <div class="detail-page">
-       
-        <nav class="top-nav">
-            <a href="produtor.html" class="nav-btn">←</a>
-       
-        </nav>
+        <!-- Imagem de fundo com efeito esbatido -->
+        <img src="engenheiroo.jpg" alt="Fundo estúdio" class="bg-image">
+        <div class="bg-overlay"></div>
 
-        <!-- Título Principal -->
-        <header class="detail-header">
-            <h1 class="detail-title">PRODUTOR ENGENHEIRO</h1>
-            <div class="title-divider"></div>
+        <!-- Cabeçalho -->
+        <header class="top-banner">
+            <nav class="top-nav">
+                <a href="produtor.html" class="nav-btn">←</a>
+            </nav>
+
+            <div class="header-content">
+                <h1 class="detail-title">PRODUTOR ENGENHEIRO</h1>
+                <div class="title-divider"></div>
+            </div>
         </header>
 
-        <!-- Conteúdo Principal: Cartão Rosa + Carrossel -->
+        <!-- Conteúdo Principal: Caixa de Vidro à esquerda + Carrossel à direita -->
         <main class="detail-grid">
             
-            <!-- Cartão Rosa com o Texto -->
-            <div class="info-box">
+            <!-- Caixa de Vidro Fosco -->
+            <div class="glass-box">
                 <p>
                     O Produtor Engenheiro domina a vertente técnica do estúdio, a engenharia de som, a mistura e a masterização. O seu trabalho foca-se em lapidar a identidade estética e a textura de cada faixa, esculpindo as frequências para garantir que a música soe da melhor forma.
                 </p>
@@ -47,7 +50,7 @@
 
                     <!-- Fotografia do Produtor -->
                     <div class="producer-photo">
-                        <img src="Pedro.jpg">
+                        <img id="producerImg" src="pedro.jpg" alt="Pedro Joaquim Borges">
                     </div>
 
                     <!-- Seta Direita -->
@@ -58,10 +61,10 @@
                     </button>
                 </div>
 
-                <!-- Nome e Cargo do Produtor -->
+                <!-- Legenda do Produtor -->
                 <p class="producer-caption" id="producerCaption">
-                    Pedro Joaquim Borges - Produtor<br>Engenheiro de Mistura
-                </p>
+                    Pedro Joaquim Borges - produtor engenheiro de<br>mistura e masterização </p>
+                    
             </div>
 
         </main>
@@ -72,16 +75,20 @@
        
         const produtores = [
             {
-                imagem: "Pedro.jpg",
-                legenda: "Pedro Joaquim Borges - Produtor<br>Engenheiro de Mistura"
+                imagem: "Pedro.jpg", 
+                legenda: "Pedro Joaquim Borges - produtor engenheiro de<br>mistura e masterização"
             },
             {
-                imagem: "https://unsplash.com",
-                legenda: "Manny Marroquin - Engenheiro de<br>Mistura e Masterização"
+                imagem: "Vitor.jpg",
+                legenda: "Vitor Carraca Teixeira - produtor engenheiro de<br>mistura e masterização"
             },
             {
-                imagem: "https://unsplash.com",
-                legenda: "Sylvia Massy - Produtora e<br>Engenheira de Áudio"
+                imagem: "João.jpg",
+                legenda: "João André - produtor engenheiro de<br>mistura e masterização"
+            },
+            {
+                imagem: "Clara-Araújo.jpg",
+                legenda: "Clara Araújo - produtora engenheira de<br>masterização"
             }
         ];
 

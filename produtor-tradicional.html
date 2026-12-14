@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtor Tradicional</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="produtor-tradicional.css">
+</head>
+<body>
+
+    <div class="detail-page">
+        <!-- Imagem de fundo com efeito esbatido -->
+        <img src="Mesa.jpg" alt="Fundo estúdio" class="bg-image">
+        <div class="bg-overlay"></div>
+
+        <!-- Cabeçalho -->
+        <header class="top-banner">
+            <nav class="top-nav">
+                <a href="produtor.html" class="nav-btn">←</a>
+            </nav>
+
+            <div class="header-content">
+                <h1 class="detail-title">PRODUTOR TRADICIONAL</h1>
+                <div class="title-divider"></div>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal: Caixa de Vidro à esquerda + Carrossel à direita -->
+        <main class="detail-grid">
+            
+            <!-- Caixa de Vidro Fosco -->
+            <div class="glass-box">
+                <p>
+                    O Produtor Tradicional atua como o diretor artístico do projeto. Trabalha lado a lado com bandas e intérpretes na escolha do repertório, na estrutura dos arranjos, na direção vocal, na captação da emoção e da performance ao vivo em estúdio.
+                </p>
+            </div>
+
+            <!-- Carrossel Interativo -->
+            <div class="carousel-wrapper">
+                <div class="carousel-controls">
+                    <!-- Seta Esquerda -->
+                    <button class="arrow-btn" id="prevBtn" aria-label="Produtor anterior">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 6L4 12l6 6v-4h10v-4H10V6z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Fotografia do Produtor -->
+                    <div class="producer-photo">
+                        <img id="producerImg" src="Catarina-Branco.jpg" alt="Catarina Branco">
+                    </div>
+
+                    <!-- Seta Direita -->
+                    <button class="arrow-btn" id="nextBtn" aria-label="Próximo produtor">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14 6l6 6-6 6v-4H4v-4h10V6z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Legenda do Produtor -->
+                <p class="producer-caption" id="producerCaption">
+                   Catarina Branco - produtora musical<br> tradicional
+                </p>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript do Carrossel -->
+    <script>
+        const produtores = [
+            {
+                imagem: "Catarina-Branco.jpg", 
+                legenda: "Catarina Branco - produtora musical<br> tradicional"
+            },
+            {
+                imagem: "Luísa-Sobral.jpg",
+                legenda: "Luísa Sobral - produtora musical<br> tradicional"
+            },
+            {
+                imagem: "João-Borsch.jpg",
+                legenda: "João Borsch - produtor musical<br> tradicional"
+            },
+            {
+                imagem: "Clara-Araújo.jpg",
+                legenda: "Clara Araújo - produtora engenheira de<br>masterização"
+
+                
+            }
+        ];
+
+        let indiceAtual = 0;
+        const imgElemento = document.getElementById("producerImg");
+        const legendaElemento = document.getElementById("producerCaption");
+
+        function atualizarCarrossel() {
+            imgElemento.style.opacity = 0;
+            setTimeout(() => {
+                imgElemento.src = produtores[indiceAtual].imagem;
+                legendaElemento.innerHTML = produtores[indiceAtual].legenda;
+                imgElemento.style.opacity = 1;
+            }, 180);
+        }
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            indiceAtual = (indiceAtual + 1) % produtores.length;
+            atualizarCarrossel();
+        });
+
+        document.getElementById("prevBtn").addEventListener("click", () => {
+            indiceAtual = (indiceAtual - 1 + produtores.length) % produtores.length;
+            atualizarCarrossel();
+        });
+    </script>
+
+</body>
+</html>
