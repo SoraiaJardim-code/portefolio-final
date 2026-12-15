@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #631d34;
+    font-family: 'Playfair Display', serif;
+    color: #ffffff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    animation: entrarPagina 0.6s ease forwards;
+}
+
+@keyframes entrarPagina {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: 
+        linear-gradient(
+            180deg, 
+            #631d34 0%, 
+            #631d34 18%, 
+            rgba(99, 29, 52, 0.72) 55%, 
+            rgba(74, 21, 38, 0.85) 100%
+        ),
+        url('flstudiooo.jpg') center/cover no-repeat;
+    filter: blur(2px);
+    transform: scale(1.03);
+    z-index: -1;
+}
+
+.top-nav {
+    width: 100%;
+    padding: 22px 32px 0;
+}
+
+.back-arrow {
+    text-decoration: none;
+    color: rgba(244, 182, 198, 0.75);
+    font-size: 1.2rem;
+    transition: color 0.25s ease, transform 0.25s ease;
+    display: inline-block;
+}
+
+.back-arrow:hover {
+    color: #ffffff;
+    transform: translateX(-4px);
+}
+
+.page-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 10px 25px 80px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: #f4b6c6;
+    text-transform: uppercase;
+}
+
+.title-divider {
+    width: 55px;
+    height: 1px;
+    background-color: rgba(244, 182, 198, 0.5);
+    margin: 18px auto 0;
+}
+
+.glass-card {
+    background: rgba(66, 18, 34, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(244, 182, 198, 0.22);
+    border-radius: 12px;
+    padding: 40px 45px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.intro-text {
+    text-align: center;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 650px;
+    margin: 0 auto 38px;
+}
+
+.intro-text strong {
+    color: #f4b6c6;
+    font-weight: 600;
+}
+
+.link-wrapper {
+    text-align: center;
+    margin: -15px 0 35px;
+}
+
+.btn-site {
+    display: inline-block;
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #f4b6c6;
+    background: rgba(43, 15, 24, 0.55);
+    border: 1px solid rgba(244, 182, 198, 0.35);
+    padding: 10px 24px;
+    border-radius: 25px;
+    transition: all 0.25s ease;
+}
+
+.btn-site:hover {
+    background: #f4b6c6;
+    color: #411222;
+    transform: translateY(-2px);
+}
+
+.three-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding-top: 10px;
+}
+
+.col-label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #f4b6c6;
+    margin-bottom: 10px;
+}
+
+.col-item p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.secondary-section {
+    margin-top: 55px;
+}
+
+.secondary-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.secondary-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: #f4b6c6;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.5px;
+}
+
+.tools-card {
+    padding: 35px 40px;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px 34px;
+}
+
+.tool-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    color: #f4b6c6;
+    margin-bottom: 8px;
+}
+
+.tool-box p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 768px) {
+    .top-nav {
+        padding: 18px 20px 0;
+    }
+
+    .page-header h1 {
+        font-size: 2.1rem;
+    }
+
+    .glass-card {
+        padding: 28px 22px;
+    }
+
+    .three-columns,
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+}

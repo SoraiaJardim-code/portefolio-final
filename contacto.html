@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactos - Soraia Perestrelo Jardim</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="contacto.css">
+</head>
+<body>
+
+    <!-- Navegação Superior -->
+    <nav class="top-nav">
+        <a href="index.html" class="nav-btn">←</a>
+    </nav>
+
+    <!-- Secção Principal de Contactos -->
+    <main class="contact-container">
+        
+        <div class="contact-header">
+            <h1 class="contact-title">CONTACTOS</h1>
+            <div class="title-divider"></div>
+            <p class="contact-subtitle">
+                Tens algum projeto musical, dúvida ou proposta de colaboração? Entra em contacto comigo.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            
+            <!-- Coluna da Esquerda: Contactos Diretos e Redes -->
+            <div class="contact-info">
+                
+                <div class="info-card">
+                    <span class="info-label">E-MAIL</span>
+                    <div class="email-row">
+                        <a href="mailto:soraiajardim222@outlook.com" id="email-texto" class="info-value">soraiajardim222@outlook.com</a>
+                        <button onclick="copiarEmail()" class="btn-copy" id="btn-copiar">COPIAR</button>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-label">LOCALIZAÇÃO</span>
+                    <p class="info-value">Porto, Portugal,<br>Ilha da Madeira, Portugal</p>
+                </div>
+
+                <div class="info-card">
+                    <span class="info-label">REDES & PLATAFORMAS</span>
+                    <div class="social-links">
+                        <a href="https://instagram.com" target="@soraiaaa_211_blank" class="social-pill">INSTAGRAM</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Coluna da Direita: Formulário de Mensagem -->
+            <div class="contact-form-box">
+                <h2>ENVIA UMA MENSAGEM</h2>
+                <form id="contactForm" onsubmit="enviarFormulario(event)">
+                    
+                    <div class="form-group">
+                        <label for="nome">NOME</label>
+                        <input type="text" id="nome" name="nome" placeholder="O teu nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-MAIL</label>
+                        <input type="email" id="email" name="email" placeholder="o.teu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assunto">ASSUNTO</label>
+                        <select id="assunto" name="assunto">
+                            <option value="Produção / Mistura">Produção Musical</option>
+                            <option value="Colaboração">Colaboração Criativa</option>
+                            <option value="Dúvida sobre o site">Dúvida sobre o site</option>
+                            <option value="Outro">Outro assunto</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">MENSAGEM</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conta-me mais sobre a tua ideia ou projeto..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">ENVIAR MENSAGEM</button>
+                    <p id="form-feedback" class="feedback-msg"></p>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function copiarEmail() {
+            const email = document.getElementById("email-texto").innerText;
+            navigator.clipboard.writeText(email);
+            const btn = document.getElementById("btn-copiar");
+            btn.innerText = "COPIADO!";
+            setTimeout(() => {
+                btn.innerText = "COPIAR";
+            }, 2000);
+        }
+
+        function enviarFormulario(event) {
+            event.preventDefault();
+            const nome = document.getElementById("nome").value;
+            const feedback = document.getElementById("form-feedback");
+            feedback.innerText = `Obrigada, ${nome}! A tua mensagem foi registada.`;
+            document.getElementById("contactForm").reset();
+        }
+    </script>
+
+</body>
+</html>

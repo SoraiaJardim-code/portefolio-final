@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterização - Produção Musical</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="masterizacao.css">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <nav class="top-nav">
+        <a href="mistura.html" class="back-arrow" title="Voltar">←</a>
+    </nav>
+
+    <main class="page-container">
+        
+        <header class="page-header">
+            <h1>MASTERIZAÇÃO</h1>
+            <div class="title-divider"></div>
+        </header>
+
+        <section class="glass-card main-card">
+            <div class="two-columns">
+                <div class="col-item">
+                    <span class="col-label">01. O QUE É?</span>
+                    <p>
+                        É a etapa final da produção musical. A faixa já misturada recebe os últimos ajustes de equilíbrio tonal, dinâmica e volume comercial antes de ser lançada.
+                    </p>
+                </div>
+
+                <div class="col-item">
+                    <span class="col-label">02. PARA QUE SERVE?</span>
+                    <p>
+                        Garante que a música soa consistente, limpa e com impacto em qualquer sistema, desde auscultadores e telemóveis até colunas de clube ou rádio.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="secondary-section">
+            <div class="secondary-header">
+                <h2>SIMULADOR DE MASTERIZAÇÃO</h2>
+                <p class="subtitle">Carrega no Play e alterna entre a mistura crua e a versão masterizada para ouvir a diferença</p>
+            </div>
+
+            <div class="glass-card interactive-card">
+                
+                <div class="player-controls">
+                    <button id="btn-play" class="btn-action" onclick="toggleAudio()">▶ TOCAR EXEMPLO</button>
+                    
+                    <div class="ab-toggle">
+                        <button id="btn-raw" class="ab-btn active" onclick="setMode('raw')">SEM MASTER</button>
+                        <button id="btn-master" class="ab-btn" onclick="setMode('master')">COM MASTER</button>
+                    </div>
+                </div>
+
+                <div class="meter-wrapper">
+                    <div class="meter-label">
+                        <span>NÍVEL DE SAÍDA</span>
+                        <span id="db-readout">-16.0 LUFS</span>
+                    </div>
+                    <div class="meter-bar-bg">
+                        <div id="meter-fill" class="meter-bar-fill"></div>
+                    </div>
+                </div>
+
+                <div class="knobs-grid">
+                    <div class="control-box">
+                        <div class="control-header">
+                            <label for="eq-slider">EQ (CLAREZA & GRAVES)</label>
+                            <span id="eq-val">0%</span>
+                        </div>
+                        <input type="range" id="eq-slider" min="0" max="100" value="0" oninput="updateProcessing()">
+                    </div>
+
+                    <div class="control-box">
+                        <div class="control-header">
+                            <label for="comp-slider">COMPRESSÃO (COESÃO)</label>
+                            <span id="comp-val">0%</span>
+                        </div>
+                        <input type="range" id="comp-slider" min="0" max="100" value="0" oninput="updateProcessing()">
+                    </div>
+
+                    <div class="control-box">
+                        <div class="control-header">
+                            <label for="limit-slider">LIMITER (VOLUME FINAL)</label>
+                            <span id="limit-val">0%</span>
+                        </div>
+                        <input type="range" id="limit-slider" min="0" max="100" value="0" oninput="updateProcessing()">
+                    </div>
+                </div>
+
+                <p id="status-tip" class="status-tip">
+                    Modo atual: <strong>Sem Master</strong> — Som mais baixo, dinâmico e com menos brilho nos agudos.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="masterizacao.js"></script>
+</body>
+</html>
+

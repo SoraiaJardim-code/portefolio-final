@@ -6,7 +6,6 @@
     <title>Sobre Mim</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="sobre.css">
 </head>
 <body>
@@ -20,7 +19,7 @@
     <section class="about-split">
         <!-- Coluna da Fotografia -->
         <div class="about-photo">
-            <img src="Eu.jpg">
+            <img src="Eu.jpg" alt="Soraia Perestrelo Jardim">
         </div>
 
         <!-- Coluna do Texto -->
@@ -30,13 +29,10 @@
 
             <div class="bio-paragraphs">
                 <p>
-                    Olá! O meu nome é <strong>Soraia Perestrelo Jardim</strong> e sou estudante de Comunicação Audiovisual e Multimédia. 
+                    Olá! O meu nome é <strong>Soraia Perestrelo Jardim</strong> sou da Ilha da Madeira e sou estudante de Comunicação Audiovisual e Multimédia. Gosto de cantar, desenhar, atuar e produzir música. A minha paixão pela produção musical surgiu quando comecei a ter aulas na Academia ArtsLab e a explorar o mundo da música. Neste momento  estou a acabar de produzir a minha música chamada "Amor Retrós".
+                </p>
                 <p>
                     O meu objetivo com este site é guiar pessoas interessadas em aprender um pouco mais sobre a produção musical, explorando conceitos e ferramentas interativas para que possam ter as bases para começar a produzir música.
-                </p>
-
-                <p>
-                    Para além disso— do Pop e Indie ao Hip-Hop e Música Eletrónica — estou sempre aberto a novos desafios criativos e colaborações.
                 </p>
             </div>
 
@@ -44,7 +40,7 @@
         </div>
     </section>
 
-    <!-- 2. SECÇÃO DE TRABALHOS (Grelha 3x2 com efeito hover como na referência) -->
+    <!-- 2. SECÇÃO DE TRABALHOS -->
     <section class="works-section" id="trabalhos">
         <div class="works-header">
             <h2 class="works-title">TRABALHOS</h2>
@@ -55,60 +51,84 @@
             
             <!-- Trabalho 1 -->
             <div class="work-item">
-                <img src="trabalho1.jpg" alt="Capa do projeto 1">
-                <div class="work-overlay">
-                    <h3>Artista 1 - Nome da Faixa</h3>
-                    <span>Produção, Mistura - 2025</span>
-                </div>
+                <img src="Big-fox.png" alt="Capa do projeto 1">
+                <div class="work-overlay"></div>
             </div>
 
             <!-- Trabalho 2 -->
             <div class="work-item">
-                <img src="trabalho2.jpg" alt="Capa do projeto 2">
-                <div class="work-overlay">
-                    <h3>canalzero - De Plástico</h3>
-                    <span>Mistura, Masterização - 2025</span>
-                </div>
+                <img src="cores.png" alt="Capa do projeto 2">
+                <div class="work-overlay"></div>
+                  
             </div>
 
             <!-- Trabalho 3 -->
             <div class="work-item">
-                <img src="trabalho3.jpg" alt="Capa do projeto 3">
-                <div class="work-overlay">
-                    <h3>Atta - EP</h3>
-                    <span>Produção Musical - 2025</span>
-                </div>
+                <img src="Armagedão.png" alt="Capa do projeto 3">
+                <div class="work-overlay"></div>
+            
             </div>
 
             <!-- Trabalho 4 -->
             <div class="work-item">
-                <img src="trabalho4.jpg" alt="Capa do projeto 4">
-                <div class="work-overlay">
-                    <h3>Transparente - Single</h3>
-                    <span>Captação, Mistura - 2026</span>
-                </div>
+                <img src="Alma.png" alt="Capa do projeto 4">
+                <div class="work-overlay"></div>
             </div>
 
             <!-- Trabalho 5 -->
             <div class="work-item">
-                <img src="trabalho5.jpg" alt="Capa do projeto 5">
-                <div class="work-overlay">
-                    <h3>Pipa de Massa - Pop/Rock</h3>
-                    <span>Masterização - 2026</span>
-                </div>
+                <img src="cartaz-da-kuromi.png" alt="Capa do projeto 5">
+                <div class="work-overlay"></div>
             </div>
 
             <!-- Trabalho 6 -->
-            <div class="work-item">
-                <img src="trabalho6.jpg" alt="Capa do projeto 6">
-                <div class="work-overlay">
-                    <h3>Miguel Marôco - Clichês</h3>
-                    <span>Produção, Mistura - 2026</span>
-                </div>
+             <div class="work-item">
+                <img src="Jardim.png" alt="Capa do projeto 5">
+                <div class="work-overlay"></div>
             </div>
+            
 
         </div>
     </section>
+
+
+    <div id="modal-galeria" class="modal" onclick="fecharImagem()">
+        <span class="fechar">&times;</span>
+        <img class="modal-conteudo" id="imagem-ampliada" alt="Trabalho ampliado">
+        <div id="legenda"></div>
+    </div>
+
+    <!-- SCRIPT DA GALERIA -->
+    <script>
+        const modal = document.getElementById("modal-galeria");
+        const imgAmpliada = document.getElementById("imagem-ampliada");
+        const legenda = document.getElementById("legenda");
+
+    
+        document.querySelectorAll('.work-item').forEach(item => {
+            item.style.cursor = "pointer";
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const titulo = item.querySelector('h3')?.innerText || '';
+                const detalhes = item.querySelector('span')?.innerText || '';
+
+                modal.style.display = "flex";
+                imgAmpliada.src = img.src;
+                legenda.innerHTML = `<strong>${titulo}</strong><br><span>${detalhes}</span>`;
+            });
+        });
+
+        function fecharImagem() {
+            modal.style.display = "none";
+        }
+
+  
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                fecharImagem();
+            }
+        });
+    </script>
 
 </body>
 </html>
