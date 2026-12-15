@@ -193,7 +193,19 @@ a.info-value:hover {
     letter-spacing: 2px;
     color: #f4b6c6;
     margin-bottom: 24px;
+
 }
+
+.info-card a {
+    color: #ffffff;       
+    text-decoration: none;   
+    transition: color 0.25s ease;
+}
+
+.info-card a:hover {
+    color: #f4b6c6;         
+}
+
 
 .form-group {
     margin-bottom: 18px;
